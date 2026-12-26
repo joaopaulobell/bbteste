@@ -1,0 +1,6 @@
+{
+  "name": "Bip S3",
+  "description": "Protótipo de assistente infantil de IA com Gemini, filtro parental e vídeos no cartão SD para a placa Waveshare ESP32-S3-Touch-AMOLED-2.16.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

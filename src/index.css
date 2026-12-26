@@ -1,0 +1,695 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Smooth robotic face compositor-only animations */
+@keyframes bip-blink-smooth {
+  0%, 44%, 49%, 88%, 94%, 100% {
+    transform: scaleY(1) scaleX(1);
+  }
+  46.5% {
+    transform: scaleY(0.06) scaleX(1.06);
+  }
+  91% {
+    transform: scaleY(0.06) scaleX(1.06);
+  }
+  92.5% {
+    transform: scaleY(0.95) scaleX(1.01);
+  }
+}
+
+@keyframes bip-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) scale(1.015);
+  }
+}
+
+@keyframes bip-sleep-breathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, 3px, 0) scale(0.985);
+  }
+}
+
+@keyframes bip-giggle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(0, -6px, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -1px, 0) rotate(2deg);
+  }
+  75% {
+    transform: translate3d(0, -5px, 0) rotate(-1.5deg);
+  }
+}
+
+@keyframes bip-face-pop {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.93);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bip-halo-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.82;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes bip-halo-talk {
+  0%, 100% {
+    transform: scale(0.98);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.09);
+    opacity: 1;
+  }
+}
+
+@keyframes bip-antenna-sway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  33% {
+    transform: rotate(3.2deg);
+  }
+  66% {
+    transform: rotate(-2.8deg);
+  }
+}
+
+@keyframes bip-antenna-ring {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes bip-shield-pop {
+  0% {
+    transform: scale(0.75);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes bip-talk-bar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1.08);
+  }
+}
+
+@keyframes bip-eq-bar {
+  0%, 100% {
+    transform: scaleY(0.75);
+  }
+  50% {
+    transform: scaleY(1.18);
+  }
+}
+
+@keyframes bip-zzz-float {
+  0% {
+    transform: translate3d(0, 6px, 0) scale(0.85);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(8px, -14px, 0) scale(1.12);
+    opacity: 0;
+  }
+}
+
+@keyframes bip-kenburns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes bip-bounce-dot {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+.bip-blink-smooth {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bip-blink-smooth 6.2s infinite cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+.bip-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bip-float 3.8s infinite cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+.bip-sleep-breathe {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bip-sleep-breathe 4.6s infinite ease-in-out;
+}
+
+.bip-giggle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bip-giggle 0.9s infinite cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bip-face-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bip-face-pop 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bip-halo-breathe {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bip-halo-breathe 4.2s infinite ease-in-out;
+}
+
+.bip-halo-talk {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bip-halo-talk 0.65s infinite ease-in-out;
+}
+
+.bip-antenna-sway {
+  transform-box: fill-box;
+  transform-origin: 160px 40px;
+  animation: bip-antenna-sway 4.8s infinite ease-in-out;
+}
+
+.bip-antenna-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bip-antenna-ring 1.5s infinite cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bip-shield-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bip-shield-pop 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bip-talk-bar-1,
+.bip-talk-bar-2,
+.bip-talk-bar-3,
+.bip-talk-bar-4,
+.bip-talk-bar-5 {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bip-talk-bar-1 {
+  animation: bip-talk-bar 0.42s infinite ease-in-out 0.05s;
+}
+.bip-talk-bar-2 {
+  animation: bip-talk-bar 0.34s infinite ease-in-out 0.14s;
+}
+.bip-talk-bar-3 {
+  animation: bip-talk-bar 0.3s infinite ease-in-out 0s;
+}
+.bip-talk-bar-4 {
+  animation: bip-talk-bar 0.38s infinite ease-in-out 0.18s;
+}
+.bip-talk-bar-5 {
+  animation: bip-talk-bar 0.46s infinite ease-in-out 0.09s;
+}
+
+.bip-eq-bar-1,
+.bip-eq-bar-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.bip-eq-bar-1 {
+  animation: bip-eq-bar 0.5s infinite ease-in-out 0s;
+}
+.bip-eq-bar-2 {
+  animation: bip-eq-bar 0.42s infinite ease-in-out 0.15s;
+}
+
+.bip-zzz-1 {
+  animation: bip-zzz-float 2.8s infinite ease-in-out 0s;
+}
+.bip-zzz-2 {
+  animation: bip-zzz-float 2.8s infinite ease-in-out 1.1s;
+}
+
+.bip-kenburns {
+  animation: bip-kenburns 14s infinite ease-in-out;
+}
+
+.bip-dot-1 {
+  animation: bip-bounce-dot 1.2s infinite ease-in-out 0s;
+}
+.bip-dot-2 {
+  animation: bip-bounce-dot 1.2s infinite ease-in-out 0.16s;
+}
+.bip-dot-3 {
+  animation: bip-bounce-dot 1.2s infinite ease-in-out 0.32s;
+}
+
+@keyframes bip-bounce-joy {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  28% {
+    transform: translate3d(0, -10px, 0) scale(1.045);
+  }
+  52% {
+    transform: translate3d(0, 2px, 0) scale(0.985);
+  }
+  74% {
+    transform: translate3d(0, -6px, 0) scale(1.025);
+  }
+}
+
+@keyframes bip-dance-groove {
+  0%, 100% {
+    transform: translate3d(-7px, 0, 0) rotate(-4deg);
+  }
+  25% {
+    transform: translate3d(0, -7px, 0) rotate(0deg) scale(1.02);
+  }
+  50% {
+    transform: translate3d(7px, 0, 0) rotate(4deg);
+  }
+  75% {
+    transform: translate3d(0, -7px, 0) rotate(0deg) scale(1.02);
+  }
+}
+
+@keyframes bip-surprise-pop {
+  0% {
+    transform: scale(0.88);
+  }
+  40% {
+    transform: scale(1.08);
+  }
+  70% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes bip-twinkle {
+  0%, 100% {
+    transform: scale(0.7) rotate(0deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.18) rotate(22deg);
+    opacity: 1;
+  }
+}
+
+@keyframes bip-note-float {
+  0% {
+    transform: translate3d(0, 6px, 0) rotate(-10deg) scale(0.85);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(10px, -22px, 0) rotate(12deg) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes bip-heart-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.92);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes bip-star-spawn {
+  0% {
+    transform: scale(0.35) rotate(-18deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.1) rotate(8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes bip-tap-particle {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -36px))) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes bip-card-pop {
+  0% {
+    transform: scale(0.86);
+  }
+  65% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.bip-bounce-joy {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bip-bounce-joy 1.05s infinite cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bip-dance-groove {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bip-dance-groove 1.25s infinite ease-in-out;
+}
+
+.bip-surprise-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bip-surprise-pop 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bip-twinkle-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bip-twinkle 1.4s infinite ease-in-out 0s;
+}
+.bip-twinkle-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bip-twinkle 1.7s infinite ease-in-out 0.35s;
+}
+.bip-twinkle-3 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bip-twinkle 1.2s infinite ease-in-out 0.6s;
+}
+
+.bip-note-1 {
+  animation: bip-note-float 1.9s infinite ease-out 0s;
+}
+.bip-note-2 {
+  animation: bip-note-float 1.9s infinite ease-out 0.85s;
+}
+
+.bip-heart-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bip-heart-float 1.4s infinite ease-in-out;
+}
+
+.bip-star-spawn {
+  animation: bip-star-spawn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bip-tap-particle {
+  animation: bip-tap-particle 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.bip-card-pop {
+  animation: bip-card-pop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes bip-dizzy-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bip-dizzy-spin-rev {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes bip-dizzy-wobble {
+  0%, 100% {
+    transform: translate3d(-4px, 0, 0) rotate(-3.5deg);
+  }
+  25% {
+    transform: translate3d(0, -4px, 0) rotate(0.5deg);
+  }
+  50% {
+    transform: translate3d(4px, 1px, 0) rotate(3.5deg);
+  }
+  75% {
+    transform: translate3d(0, -3px, 0) rotate(-0.5deg);
+  }
+}
+
+@keyframes bip-dizzy-orbit-1 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.92);
+    opacity: 0.7;
+  }
+  25% {
+    transform: translate3d(48px, -10px, 0) scale(1.18);
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(92px, 2px, 0) scale(0.88);
+    opacity: 0.65;
+  }
+  75% {
+    transform: translate3d(44px, 10px, 0) scale(0.75);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.92);
+    opacity: 0.7;
+  }
+}
+
+@keyframes bip-dizzy-orbit-2 {
+  0% {
+    transform: translate3d(92px, 2px, 0) scale(0.88);
+    opacity: 0.65;
+  }
+  25% {
+    transform: translate3d(44px, 10px, 0) scale(0.75);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(0, 0, 0) scale(0.92);
+    opacity: 0.75;
+  }
+  75% {
+    transform: translate3d(48px, -10px, 0) scale(1.18);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(92px, 2px, 0) scale(0.88);
+    opacity: 0.65;
+  }
+}
+
+@keyframes bip-bezel-shake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  15% {
+    transform: translate3d(-14px, 3px, 0) rotate(-4deg);
+  }
+  30% {
+    transform: translate3d(14px, -4px, 0) rotate(4deg);
+  }
+  45% {
+    transform: translate3d(-12px, -2px, 0) rotate(-3.5deg);
+  }
+  60% {
+    transform: translate3d(12px, 4px, 0) rotate(3.2deg);
+  }
+  75% {
+    transform: translate3d(-7px, 1px, 0) rotate(-1.8deg);
+  }
+  90% {
+    transform: translate3d(5px, -1px, 0) rotate(1deg);
+  }
+}
+
+@keyframes bip-ear-sway {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+.bip-dizzy-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bip-dizzy-spin 1.15s linear infinite;
+}
+
+.bip-dizzy-spin-rev {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bip-dizzy-spin-rev 1.15s linear infinite;
+}
+
+.bip-dizzy-wobble {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bip-dizzy-wobble 1.25s ease-in-out infinite;
+}
+
+.bip-dizzy-orbit-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bip-dizzy-orbit-1 1.6s linear infinite;
+}
+
+.bip-dizzy-orbit-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bip-dizzy-orbit-2 1.6s linear infinite;
+}
+
+.bip-bezel-shake {
+  animation: bip-bezel-shake 0.72s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.bip-ear-idle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bip-ear-sway 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bip-blink-smooth,
+  .bip-float,
+  .bip-sleep-breathe,
+  .bip-giggle,
+  .bip-face-pop,
+  .bip-halo-breathe,
+  .bip-halo-talk,
+  .bip-antenna-sway,
+  .bip-antenna-ring,
+  .bip-shield-pop,
+  .bip-talk-bar-1,
+  .bip-talk-bar-2,
+  .bip-talk-bar-3,
+  .bip-talk-bar-4,
+  .bip-talk-bar-5,
+  .bip-eq-bar-1,
+  .bip-eq-bar-2,
+  .bip-zzz-1,
+  .bip-zzz-2,
+  .bip-kenburns,
+  .bip-dot-1,
+  .bip-dot-2,
+  .bip-dot-3,
+  .bip-bounce-joy,
+  .bip-dance-groove,
+  .bip-surprise-pop,
+  .bip-twinkle-1,
+  .bip-twinkle-2,
+  .bip-twinkle-3,
+  .bip-note-1,
+  .bip-note-2,
+  .bip-heart-float,
+  .bip-star-spawn,
+  .bip-tap-particle,
+  .bip-card-pop,
+  .bip-dizzy-spin,
+  .bip-dizzy-spin-rev,
+  .bip-dizzy-wobble,
+  .bip-dizzy-orbit-1,
+  .bip-dizzy-orbit-2,
+  .bip-bezel-shake,
+  .bip-ear-idle {
+    animation: none;
+  }
+}
